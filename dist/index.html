@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Discover The Story House fine fragrance collection.">
+  <meta name="theme-color" content="#f6f0e5">
+  <title>The Story House | Fine Fragrance</title>
+  <link rel="icon" href="assets/house-mark.svg" type="image/svg+xml">
+  <style>
+    .site-intro { display: none; }
+    html.intro-pending { overflow: hidden; scrollbar-gutter: stable; }
+    .intro-pending body > :not(.site-intro) { visibility: hidden; }
+    .intro-pending .site-intro, .intro-leaving .site-intro {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center;
+      padding: 1rem; text-align: center;
+      background: linear-gradient(135deg, #302119, #110e0d 76%);
+      color: #faf0e1;
+      font: 400 clamp(2.65rem, 7vw, 6rem)/1.1 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      letter-spacing: -.045em;
+    }
+    .site-intro-lockup { display: grid; justify-items: center; gap: .2em; }
+    .site-intro-mark { width: .92em; height: auto; }
+    .site-intro-mark path {
+      stroke-dasharray: 100;
+      animation: intro-trace 650ms 80ms cubic-bezier(.25,.6,.3,1) both;
+    }
+    .site-intro-wordmark { overflow: hidden; padding-bottom: .12em; }
+    .site-intro-wordmark span {
+      display: block;
+      animation: intro-drop 630ms 140ms cubic-bezier(.2,.75,.3,1) both;
+    }
+    .site-intro em { color: #dfbe90; }
+    .intro-leaving .site-intro {
+      pointer-events: none;
+      animation: intro-away 520ms cubic-bezier(.6,0,.28,1) both;
+    }
+    @keyframes intro-trace { from { stroke-dashoffset: 100; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes intro-drop { from { transform: translateY(-110%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes intro-away { to { transform: translateY(-102%); } }
+  </style>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const page = document.documentElement;
+      page.classList.add('intro-pending');
+      const started = performance.now();
+      const deadline = setTimeout(() => {
+        page.dataset.introExpired = '';
+        reveal();
+      }, 8000);
+      function reveal() {
+        clearTimeout(deadline);
+        setTimeout(() => {
+          page.classList.replace('intro-pending', 'intro-leaving');
+          setTimeout(() => page.classList.remove('intro-leaving'), 550);
+        }, Math.max(0, 780 - (performance.now() - started)));
+      }
+      window.addEventListener('midnight-ready', reveal, {once: true});
+    }
+  </script>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalogue.js" defer></script>
+  <script src="site.js" defer></script>
+  <script type="module" src="hero.js"></script>
+  <script type="module" src="fragrance-wheel.js"></script>
+</head>
+<body>
+  <div class="site-intro" role="status">
+    <div class="site-intro-lockup">
+      <svg class="site-intro-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 24 24 10 40 24M12 23v15h24V23M21 38V27h6v11" pathLength="100"
+          fill="none" stroke="#dfbe90" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="site-intro-wordmark"><span>The Story <em>House</em></span></span>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="The Story House home">
+        <span class="brand-mark"><img src="assets/house-mark.svg" alt="" width="48" height="48"></span>
+        <span>The Story <em>House</em></span>
+      </a>
+      <nav class="nav" id="navigation" aria-label="Main navigation">
+        <a href="#shop">Shop</a>
+        <a href="#best-sellers">Best sellers</a>
+        <a href="#new-arrivals">New arrivals</a>
+        <a href="#instagram">The House</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-button theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch colour theme">
+          <span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true">☼</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="shell hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow" id="hero-kicker">The Story House · Midnight</p>
+            <div class="hero-words">
+              <h1 id="hero-title"><span>Meet</span> <em>Midnight.</em></h1>
+              <p class="hero-description">An evening fragrance for the hours after dark.</p>
+            </div>
+            <div class="actions">
+              <button id="hero-product" class="button button-primary" type="button">Explore Midnight</button>
+              <a class="button button-outline" href="#fragrance-showcase">Discover the collection</a>
+            </div>
+          </div>
+          <div class="hero-product">
+            <img src="assets/fragrances/midnight-2.webp" width="800" height="1000"
+              alt="Midnight perfume in a clear rectangular glass bottle with a gold cap and label"
+              decoding="async">
+            <canvas class="hero-film" role="img" aria-label="Midnight fragrance bottle turning, opening and spraying" hidden></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fragrance-showcase" id="fragrance-showcase" aria-labelledby="showcase-title">
+      <div class="showcase-stage">
+        <div class="shell showcase-layout">
+          <div class="showcase-copy">
+            <h2 id="showcase-title">The fragrance <em>collection.</em></h2>
+            <div class="showcase-details">
+              <p class="eyebrow showcase-family"></p>
+              <h3 class="showcase-name"></h3>
+              <p class="showcase-description"></p>
+            </div>
+            <div class="showcase-controls" hidden>
+              <button class="showcase-arrow" type="button" data-wheel-step="-1" aria-label="Previous fragrance">‹</button>
+              <button class="showcase-arrow" type="button" data-wheel-step="1" aria-label="Next fragrance">›</button>
+              <button class="button button-primary showcase-view" type="button" data-view-fragrance>View fragrance</button>
+            </div>
+            <noscript><p><a href="#shop">Browse the fragrance collection</a></p></noscript>
+          </div>
+          <div class="showcase-wheel" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" id="best-sellers" aria-labelledby="best-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2 id="best-title">Best <em>Sellers</em></h2>
+            <p>A selection of signature fragrances.</p>
+          </div>
+          <a class="button button-outline" href="#shop">View all fragrances</a>
+        </div>
+        <div class="product-grid featured-grid" id="featured-grid"></div>
+        <div class="grid-pager" id="featured-pager" aria-label="Best sellers pages"></div>
+      </div>
+    </section>
+
+    <section class="category-section" aria-labelledby="category-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="category-title">Shop by <em>category</em></h2>
+          <a class="button button-outline" href="#shop" data-show-all>Shop all</a>
+        </div>
+        <div class="category-grid" id="category-tiles"></div>
+      </div>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="shell">
+        <div class="section-heading discovery-heading">
+          <h2 id="shop-title">Find your next <em>obsession.</em></h2>
+          <button class="button button-outline" id="catalogue-motion" type="button" aria-controls="product-grid" hidden>Pause animation</button>
+        </div>
+        <div class="filters discovery-filters" id="category-filters" role="group" aria-label="Filter products"></div>
+        <p class="sr-only" id="product-count" role="status"></p>
+        <noscript><p>Turn on JavaScript to browse the fragrance collection.</p></noscript>
+      </div>
+      <div class="product-grid moving-catalogue" id="product-grid" aria-labelledby="shop-title"></div>
+      <div class="shell grid-pager" id="product-pager" aria-label="Shop pages"></div>
+    </section>
+
+    <section class="arrivals" id="new-arrivals" aria-labelledby="arrivals-title">
+      <div class="shell">
+        <div class="section-heading arrivals-heading">
+          <h2 id="arrivals-title">New <em>Arrivals</em></h2>
+          <a class="arrivals-all" href="#shop" data-show-all>See all products</a>
+        </div>
+        <div class="arrivals-toolbar">
+          <p>Scroll to discover more</p>
+          <div class="social-controls">
+            <button class="icon-button" type="button" aria-label="Previous new arrivals" aria-controls="arrivals-rail" disabled>‹</button>
+            <button class="icon-button" type="button" aria-label="Next new arrivals" aria-controls="arrivals-rail">›</button>
+          </div>
+        </div>
+        <div class="arrivals-rail" id="arrivals-rail" role="region" aria-label="New Arrivals carousel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <section class="instagram" id="instagram" aria-labelledby="instagram-title">
+      <span class="section-wave instagram-wave" aria-hidden="true"></span>
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2 id="instagram-title">Inside <em>The House</em></h2>
+            <p>Recent posts and reels from Instagram.</p>
+          </div>
+          <div class="social-controls">
+            <button class="icon-button" type="button" aria-label="Previous Instagram post" aria-controls="social-rail" disabled>‹</button>
+            <button class="icon-button" type="button" aria-label="Next Instagram post" aria-controls="social-rail">›</button>
+          </div>
+        </div>
+        <div class="social-rail" id="social-rail" role="region" tabindex="0" aria-label="Instagram posts and reels"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+    <span class="section-wave" aria-hidden="true"></span>
+    <div class="shell newsletter-inner">
+      <div>
+        <h2 id="newsletter-title">Notes from <em>The House</em></h2>
+        <p>Fragrance releases and notes from The Story House.</p>
+      </div>
+      <div class="newsletter-card">
+        <span class="newsletter-icon" aria-hidden="true">✉</span>
+        <h3>Keep me in the loop</h3>
+        <form class="newsletter-form" aria-describedby="newsletter-status">
+          <label for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" disabled>
+          <button class="button button-primary" type="submit" disabled>Subscribe</button>
+        </form>
+        <p id="newsletter-status">Email sign-ups are coming soon.</p>
+        <a class="button button-outline newsletter-instagram" href="#instagram">House updates</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="section-wave" aria-hidden="true"></span>
+    <div class="shell footer-main">
+      <div class="footer-identity">
+        <a class="footer-brand" href="./">
+          <img src="assets/house-mark.svg" alt="" width="48" height="48" loading="lazy">
+          <span>The Story <em>House</em></span>
+        </a>
+      </div>
+      <nav aria-label="Footer shop navigation">
+        <h2>Explore</h2>
+        <a href="#shop">Shop all</a>
+        <a href="#best-sellers">Best sellers</a>
+      </nav>
+      <nav aria-label="Footer studio navigation">
+        <h2>The House</h2>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#instagram">Instagram</a>
+      </nav>
+    </div>
+    <div class="shell footer-bottom">
+      <small>The Story House</small>
+      <a class="footer-download" href="https://the-story-house-fragrance.drsagheer381.chatgpt.site/downloads/The-Story-House.zip" download>Download website ZIP</a>
+    </div>
+  </footer>
+
+  <a class="floating-mascot" href="#top" aria-label="Back to top" hidden>
+    <span class="brand-mark"><img src="assets/house-mark.svg" alt="" width="48" height="48"></span>
+  </a>
+
+  <dialog class="item-dialog" aria-labelledby="viewer-title">
+    <header class="dialog-header">
+      <h2 id="viewer-title">Preview</h2>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="Close preview">×</button></form>
+    </header>
+    <div class="dialog-body"></div>
+  </dialog>
+</body>
+</html>
